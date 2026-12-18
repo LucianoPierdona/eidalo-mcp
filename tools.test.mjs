@@ -15,6 +15,8 @@ test("all six tools use OAuth and dispatch to the named handler", async () => {
   assert.deepEqual([...tools.keys()], expected);
   for (const [name, { spec, run }] of tools) {
     assert.deepEqual(spec._meta.securitySchemes, [{ type: "oauth2", scopes: ["eidalo:render"] }]);
+    assert.ok(spec.title, name);
+    assert.equal(spec.annotations.title, spec.title, name);
     assert.equal(spec.annotations.destructiveHint, name === "render_spin");
     assert.equal(await run({}), name);
   }

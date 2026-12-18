@@ -13,6 +13,8 @@ export function registerTools(mcp, { presets, pilot, resourceUri, scope }, handl
         description,
         inputSchema: z.strictObject(shape),
         annotations: {
+          // Some directory scanners still read the original MCP annotation.
+          title,
           readOnlyHint,
           // Spending credits cannot be undone, so clients should confirm it. Uploads and quotes only add records.
           destructiveHint: name === "render_spin",
@@ -51,7 +53,7 @@ export function registerTools(mcp, { presets, pilot, resourceUri, scope }, handl
   tool(
     "get_pricing",
     "Check spin credits",
-    "Read the credit usage for 36 views at each resolution.",
+    "Returns standard and rush credit estimates for 36 product views at each resolution. No credits are reserved.",
     {},
     true,
     false,
@@ -60,7 +62,7 @@ export function registerTools(mcp, { presets, pilot, resourceUri, scope }, handl
   tool(
     "upload_glb",
     "Choose a model",
-    "Open a file picker for one GLB model. The user chooses the file. If unavailable, show the secure upload link and request the resulting asset ID.",
+    "Opens a file picker and provides a private upload link for one static GLB model. Selecting a file queues inspection and returns an asset ID without using credits.",
     {},
     false,
     true,
@@ -69,7 +71,7 @@ export function registerTools(mcp, { presets, pilot, resourceUri, scope }, handl
   tool(
     "get_asset_status",
     "Check model inspection",
-    "Return the inspection state and the revision needed for a quote.",
+    "Checks inspection progress for an uploaded GLB and returns its revision when the model is ready for a quote.",
     { asset_id: id },
     true,
     false,
@@ -78,7 +80,7 @@ export function registerTools(mcp, { presets, pilot, resourceUri, scope }, handl
   tool(
     "quote_glb_spin",
     "Quote a 360° spin",
-    "Create a 15-minute quote for an inspected model. This uses no credits.",
+    "Creates a 15-minute quote for 36 views of an inspected model at the selected resolution, priority and image format. No credits are reserved.",
     {
       asset_revision: id,
       preset: z.enum(presets).default("studio_36_4k_v1"),
@@ -92,7 +94,7 @@ export function registerTools(mcp, { presets, pilot, resourceUri, scope }, handl
   tool(
     "render_spin",
     "Render a quoted spin",
-    "Reserve credits and submit one previously quoted spin only after the user approves its cost. Retries with the same quote and cap reuse the job.",
+    "Submits one render for a user-approved quote and reserves credits up to the approved limit. Expired or over-limit quotes cannot start a new job. Retries with the same quote and limit reuse the job.",
     {
       quote_id: id,
       max_credits: z.number().int().min(1).max(1000000),
@@ -105,8 +107,8 @@ export function registerTools(mcp, { presets, pilot, resourceUri, scope }, handl
     "get_job_status",
     "View render progress",
     pilot
-      ? "Check a simulated job and open Eidalo to render in the browser."
-      : "Check a job or view its finished 360° spin and private download link.",
+      ? "Reports the status of a simulated job and provides a link to render in the browser."
+      : "Reports render progress by job ID. A completed job includes a 360° preview and a private ZIP link for the connected workspace.",
     { job_id: id },
     true,
     true,
