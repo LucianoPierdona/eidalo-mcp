@@ -4,7 +4,9 @@
 
 Turn a static GLB into a 360° product spin with 36 views. Ask your assistant to check the model, quote a spin and wait for your approval.
 
-**Invite-only pilot.** The queue simulates orders with test credits. Your browser creates the PNGs and ZIP when you open the result. [Request access](https://eidalo.com/?utm_source=github&utm_medium=referral&utm_campaign=mcp#pilot) · [Connection guide](https://eidalo.com/mcp.html?utm_source=github&utm_medium=referral&utm_campaign=mcp) · [Sample GLB](https://app.eidalo.com/bottle.glb)
+**Eidalo is live.** Sign up for free during launch. New accounts receive 100 welcome credits while the daily allocation lasts. Eidalo renders your spin on GPUs and returns a private download link.
+
+[Start free](https://app.eidalo.com/?utm_source=github&utm_campaign=mcp#signup) · [Connection guide](https://eidalo.com/mcp.html?utm_source=github&utm_medium=referral&utm_campaign=mcp) · [Sample GLB](https://app.eidalo.com/bottle.glb)
 
 ## Connect
 
@@ -33,10 +35,10 @@ Run `codex mcp login eidalo`. For Cursor and other setup details see the [setup 
 
 ## Try a spin
 
-1. “Let me choose a model for a 360° product spin.” Select a static GLB 2.0 with embedded textures up to 20 MiB. In text-only clients, use the upload link and return the asset ID.
+1. “Let me choose a model for a 360° product spin.” Select a static GLB 2.0 with embedded textures up to 100 MiB. In text-only clients, use the upload link and return the asset ID.
 2. “Check the model and quote a standard 2K WebP spin. Wait for my approval.”
 3. Review the quote. If you agree, say “Submit this quote with a limit of **N** credits,” replacing **N** with your approved ceiling.
-4. “Check the job and show me the result.” Open **Usage and history → See result** to export a PNG or a ZIP of all 36 views. Choose the browser output size separately.
+4. “Check the job and show me the result.” When the job succeeds, open the private download link for the ZIP with your 36 views at each included size. Keep private download links out of public chats.
 
 | Tool | Purpose |
 | --- | --- |

@@ -1,6 +1,6 @@
 {
   "name": "eidalo-mcp-connector",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "scripts": { "test": "node --test tools.test.mjs", "check": "node check.mjs" },
