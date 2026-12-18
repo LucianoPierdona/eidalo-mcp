@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.eidalo/render",
+  "title": "Eidalo",
+  "description": "Quote 360° product spins from GLB models and export 36 views in the invite-only Eidalo pilot.",
+  "version": "1.0.1",
+  "repository": {
+    "url": "https://github.com/LucianoPierdona/eidalo-mcp",
+    "source": "github",
+    "id": "1501920476"
+  },
+  "websiteUrl": "https://eidalo.com/mcp.html",
+  "icons": [
+    {
+      "src": "https://eidalo.com/images/eidalo-logo-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.eidalo.com/mcp"
+    }
+  ]
+}
