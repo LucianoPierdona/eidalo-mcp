@@ -10,6 +10,8 @@ Turn a static GLB into a 360° product spin with 36 views. Ask your assistant to
 
 ## Connect
 
+In Claude, open [Eidalo in the Claude directory](https://claude.ai/directory/connectors/eidalo). Choose **Connect** on the Community listing by Pierdona Transports LLC, sign in to Eidalo and review the permissions.
+
 In a client that supports custom remote MCP servers, enter `https://app.eidalo.com/mcp` as the Streamable HTTP endpoint. Select OAuth with automatic client registration. Check the account and permissions on **app.eidalo.com** before approving. Keep passwords, access tokens and API keys out of chat.
 
 ### Claude Code
